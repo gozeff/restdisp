@@ -133,6 +133,7 @@ button,a,input{touch-action:manipulation}
 .tbl tbody th{font-weight:600;width:17%}
 .tbl .ours,.tbl tr.ours th,.tbl tr.ours td{background:var(--soft)}
 #s2 .tbl td:nth-child(2){white-space:nowrap}
+@media (min-width:861px) and (max-width:1100px){.tbl th,.tbl td{padding:4px 12px}}
 .na{color:var(--muted)}
 .sub-page{display:none}.sub-page.on{display:block}
 
@@ -216,6 +217,20 @@ dialog p{font-size:13px;color:var(--muted);margin-top:6px}
 .incl{font-size:14px;margin-top:var(--gap);color:var(--muted)}
 .plan p span,.incl span{display:block;text-wrap:balance}
 .plan p span+span{margin-top:4px}
+.plan.duo{display:grid;grid-template-columns:1fr auto;column-gap:18px}
+.plan.duo>div{display:flex;flex-direction:column}
+.lines{border-left:1px solid var(--line);padding-left:18px}
+.lines .rows{margin-top:8px}
+.lines .row{gap:20px;padding:3px 0}
+.lines .row span:first-child{color:var(--muted)}
+.lines p{font-size:13px;margin-top:6px}
+@media (min-width:861px) and (max-width:1000px){
+  .plan.duo{grid-template-columns:1fr}
+  .lines{border-left:0;padding-left:0;border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
+  .lines small,.lines p,.lines .row:first-child{display:none}
+  .lines .rows{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:0}
+  .lines .row{gap:8px}
+}
 .incl b{color:var(--ink);font-weight:700}
 .tiles.two.more{margin-top:var(--gap)}
 .cta{display:flex;align-items:center;gap:var(--gap);margin-top:var(--gap)}
@@ -474,7 +489,7 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
     </div>
   </div>
   <div class="facts">
-    <div class="fact"><b>1 разговор</b><span>одновременно на одном номере, больше - другой тариф</span></div>
+    <div class="fact"><b>Много линий</b><span>многоканальный номер: несколько разговоров&nbsp;сразу</span></div>
     <div class="fact"><b>2-3 секунды</b><span>в среднем пауза перед ответом, скорость как у нейросети</span></div>
     <div class="fact"><b>15 990 ₽</b><span>подписка в месяц, без платы за подключение</span></div>
     <div class="fact"><b>0,89 ₽</b><span>минута разговора, отдельно от подписки</span></div>
@@ -542,7 +557,7 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
         <tr><th>Плата в месяц</th><td class="ours" data-h="Диспетчер"><span id="tblSub"></span> подписка, по вашим цифрам</td><td data-h="Оператор"><span id="tblHuman"></span> с налогами, по вашим цифрам</td><td data-h="Бот">Пакеты от 11&nbsp;800&nbsp;₽, запуск от&nbsp;200&nbsp;000&nbsp;₽</td></tr>
         <tr><th>Минута разговора</th><td class="ours" data-h="Диспетчер">0,89 ₽</td><td data-h="Оператор"><span id="tblHumanMin"></span> по вашим цифрам</td><td data-h="Бот">От 4,4 до 35 ₽</td></tr>
         <tr><th>Часы работы</th><td class="ours" data-h="Диспетчер">Любые, без доплат</td><td data-h="Оператор">Обычно с 9 до 22-23, нужна замена</td><td data-h="Бот">Любые</td></tr>
-        <tr><th>Звонков одновременно</th><td class="ours" data-h="Диспетчер">Один, больше - другой тариф</td><td data-h="Оператор">Один, остальные ждут или вешают трубку</td><td data-h="Бот">Заявляют до 100</td></tr>
+        <tr><th>Звонков одновременно</th><td class="ours" data-h="Диспетчер">Один, вторая линия +6 990 ₽ в месяц</td><td data-h="Оператор">Один, остальные ждут или вешают трубку</td><td data-h="Бот">Заявляют до 100</td></tr>
         <tr><th>Что слышит гость</th><td class="ours" data-h="Диспетчер">Ответы собраны строго по вашему заведению</td><td data-h="Оператор">Зависит от человека и настроения</td><td data-h="Бот">Нейросеть сочиняет сама</td></tr>
         <tr><th>Меню и стоп-лист</th><td class="ours" data-h="Диспетчер">Ваше меню, стоп-лист обновляется сразу или раз в 15 минут</td><td data-h="Оператор">Помнит, новичка надо учить</td><td data-h="Бот"><span class="na">Не указано</span></td></tr>
         <tr><th>Данные гостей</th><td class="ours" data-h="Диспетчер">В нейросети не идут</td><td data-h="Оператор">Остаются у ресторана</td><td data-h="Бот">Заявляют 152-ФЗ, часть работает на ChatGPT</td></tr>
@@ -605,7 +620,10 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
 <section class="page" id="tariff"><div class="wrap">
   <h2>Подписка и минуты</h2>
   <div class="plans">
-    <div class="c plan main"><small>Подписка</small><div class="price">15 990 ₽</div><p><span>В месяц за ресторан: свой номер, меню и&nbsp;стоп-лист, один разговор одновременно.</span><span>Больше - другой тариф, цена по запросу.</span><span>На 2 года 14 871 ₽ в месяц.</span></p></div>
+    <div class="c plan main duo">
+      <div><small>Подписка</small><div class="price">15 990 ₽</div><p><span>В месяц за ресторан: свой&nbsp;номер, меню и&nbsp;стоп-лист, один&nbsp;разговор одновременно.</span><span>На 2 года 14 871 ₽ в месяц.</span></p></div>
+      <div class="lines"><small>Многоканальность</small><div class="rows"><div class="row"><span>Первая линия</span><span>в подписке</span></div><div class="row"><span>Вторая линия</span><span>+6 990 ₽</span></div><div class="row"><span>Каждая следующая</span><span>+3 990 ₽</span></div></div><p>В месяц, на одном номере</p></div>
+    </div>
     <div class="c plan"><small>Минута разговора</small><div class="price">0,89 ₽</div><p><span>Вы платите напрямую сервису распознавания: он слышит гостя и&nbsp;озвучивает ответ.</span><span>Сервис подбираем при подключении, кабинет откроем на&nbsp;ваш ресторан.</span><span>40 звонков в день по 5 минут - около 5 410 ₽ в месяц.</span></p></div>
   </div>
   <div class="tiles four"><div class="t"><b>Без платы за подключение</b><span>Только абонентка</span></div><div class="t"><b>От 1 года</b><span>Минимальный срок подписки</span></div><div class="t"><b>Скидка 7 %</b><span>При подписке на 2 года</span></div><div class="t"><b>1 месяц</b><span>Срок запуска</span></div></div>
@@ -696,7 +714,7 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>От 1 года<small><a href="#" data-i="terms">Узнать больше</a>: скидка, точки, рестораны</small></span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Запуск за 1 месяц<small><a href="#" data-i="start">Как проходит запуск</a></small></span></li>
     </ul>
-    <p class="tiny">Один разговор одновременно, больше - другой тариф. Сервис распознавания подбираем при подключении.</p>
+    <p class="tiny">Одна линия в подписке, вторая +6 990 ₽ в месяц. Сервис распознавания подбираем при подключении.</p>
   </div></div>
   <div class="ms" data-m="contact"><div class="in">
     <h2>Запуск <em>за 1 месяц</em></h2>
@@ -717,7 +735,8 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
       <li>Один оператор в месяц = зарплата на руки / 0,87 × 1,27. 0,87 - НДФЛ 13 %. 1,27 - взносы по льготе малого бизнеса в общепите, около 27 %. Без льготы около 30 %, оператор дороже</li>
       <li>Минут в месяц = звонки × длительность × 30,4</li>
       <li>Минута разговора с оператором = расходы на операторов / минуты</li>
-      <li>Подписка = 15 990 ₽ в месяц за одну точку. Цена за дополнительные точки согласовывается отдельно. Разговоры = минуты × 0,89 ₽</li>
+      <li>Линий = столько, чтобы хватило на все звонки одновременно: звонки × длительность / минуты приёма, с округлением вверх</li>
+      <li>Подписка = 15 990 ₽ в месяц за одну точку + 6 990 ₽ за вторую линию на том же номере + 3 990 ₽ за каждую следующую. Цена за дополнительные точки согласовывается отдельно. Разговоры = минуты × 0,89 ₽</li>
       <li>За 2 года скидка 7 % только на подписку</li>
       <li>Телефония не входит: номер нужен и оператору, и Диспетчеру</li>
       <li>Считаем полную замену. Если оператор ещё работает на кассе или выдаче, экономия меньше</li>
@@ -752,11 +771,11 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
 <template id="i-date"><h2>Заказ к дате и времени</h2><p>Нажмите на число и время</p><div class="cal" id="cCal"></div><div class="slots" id="cSlots"></div><p class="res" id="cRes"></p></template>
 <template id="i-pts"><h2>Баллы гостя</h2><p>Нажмите «да»: баллы спишутся</p><div class="sq" id="pCard"></div><div class="rows"><div class="row"><span>Заказ</span><span>1 910 ₽</span></div><div class="row"><span>Баллы</span><span id="pOff">0</span></div><div class="row"><span>К оплате</span><span id="pPay">1 910 ₽</span></div></div><button class="btn ghost" type="button" id="pAgain" hidden>Ещё раз</button></template>
 <template id="i-oper"><h2>Оператор</h2><p>Сколько стоит приём заказов сейчас. Цифры из вашего расчёта.</p><ul class="ck gray"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg><span><span data-v="people"></span> чел. в штате<small><span data-v="human"></span> в месяц с налогами</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg><span>Минута разговора около <span data-v="humanMin"></span><small>Считаем от ваших цифр</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg><span>Один разговор сразу<small>Остальные ждут или вешают трубку</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg><span>Смены, отпуска, больничные<small>Нужна замена</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg><span>За год уходят 30-45 %<small>Найм и обучение заново</small></span></li></ul></template>
-<template id="i-disp"><h2>Диспетчер</h2><p>Что меняется с Диспетчером. Цифры из вашего расчёта.</p><ul class="ck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><span data-v="disp"></span> в месяц<small>Подписка и разговоры</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Минута разговора <span data-v="dispMin"></span><small>Вместе с подпиской</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Любые часы<small>Без доплат и замен</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Заказ сам в кассе<small>Никто не набирает руками</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Каждый звонок записан<small>Можно послушать в веб-панели</small></span></li></ul><p class="tiny">Один разговор одновременно, больше - другой тариф</p></template>
+<template id="i-disp"><h2>Диспетчер</h2><p>Что меняется с Диспетчером. Цифры из вашего расчёта.</p><ul class="ck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span><span data-v="disp"></span> в месяц<small>Подписка и разговоры</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Минута разговора <span data-v="dispMin"></span><small>Вместе с подпиской</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Любые часы<small>Без доплат и замен</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Заказ сам в кассе<small>Никто не набирает руками</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Каждый звонок записан<small>Можно послушать в веб-панели</small></span></li></ul><p class="tiny">Одна линия в подписке, вторая +6 990 ₽ в месяц</p></template>
 <template id="i-integ"><h2>Полная интеграция</h2><p>UMA и iiko. Гость договорил - заказ уже в системе ресторана.</p><ul class="ck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Заказ<small>Блюда, адрес, телефон, время, приборы, пометки</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Кухня и курьер<small>Кухня получает чек, курьер - адрес и телефон</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Стоп-лист<small>Обновляется сразу или раз в 15 минут</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Баллы<small>Называет баланс, списание попадает в заказ</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Касса не отвечает<small>Заказ не теряется, всё в веб-панели</small></span></li></ul><p class="tiny">Ссылку на оплату гостю отправляет ресторан, как сейчас</p></template>
 <template id="i-logic"><h2>Детерминированная логика</h2><p>Бот на нейросети сочиняет ответ на ходу и может придумать то, чего нет. Диспетчер работает по правилам: одна фраза гостя - один проверенный ответ.</p><ul class="ck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Отвечает одинаково<small>Утром и вечером один ответ</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Не придумывает<small>Блюда и цены только из ваших данных</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Не ломается<small>С каждым обновлением проверок всё больше</small></span></li></ul><p class="tiny">Распознавание только слышит гостя и озвучивает ответ. Что сказать, решает Диспетчер.</p></template>
 <template id="i-panel"><h2>Что есть в панели</h2><ul class="ck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Разговор онлайн<small>Видно, пока он идёт</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Запись онлайн<small>Можно включить и послушать</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Касса онлайн<small>Видно, что касса на связи</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Принятые заказы<small>Все заказы в одном списке</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Скачать текст<small>Расшифровка каждого звонка</small></span></li></ul></template>
-<template id="i-terms"><h2>Условия подписки</h2><ul class="ck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>От 1 года<small>Минимальный срок</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>На 2 года скидка 7 %<small>14 871 ₽ в месяц, только на подписку</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Несколько точек на одном номере<small>Цена согласовывается отдельно</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Несколько ресторанов<small>Второй - тоже 15 990 ₽ в месяц, с третьего скидка 10 %</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Больше одного разговора сразу<small>Другой тариф, цена по запросу</small></span></li></ul></template>
+<template id="i-terms"><h2>Условия подписки</h2><ul class="ck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>От 1 года<small>Минимальный срок</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>На 2 года скидка 7 %<small>14 871 ₽ в месяц, только на подписку</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Несколько точек на одном номере<small>Цена согласовывается отдельно</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Несколько ресторанов<small>Второй - тоже 15 990 ₽ в месяц, с третьего скидка 10 %</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Многоканальность<small>Вторая линия на том же номере +6 990 ₽ в месяц, каждая следующая +3 990 ₽</small></span></li></ul></template>
 <template id="i-start"><h2>Запуск за 1 месяц</h2><p>За месяц всё настраиваем сами</p><ol class="ck steps"><li><span>Подключаем точку<small>К вашему номеру и кассе</small></span></li><li><span>Загружаем меню<small>Блюда, цены, стоп-лист</small></span></li><li><span>Обучаем Диспетчера<small>На пробных звонках</small></span></li><li><span>Дальше всё работает<small>Гости звонят, заказы идут в кассу</small></span></li></ol></template>
 
 <dialog id="dlg">
@@ -917,12 +936,14 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
     var perPerson = salary / 0.87 * 1.27;
     var human = people * perPerson;
     var minutes = calls * dur * 30.4;
-    var sub = 15990;
+    var conc = calls * dur / (hours * 60);
+    var lines = Math.max(1, Math.ceil(conc - 1e-9));
+    var sub = 15990 + (lines > 1 ? 6990 + 3990 * (lines - 2) : 0);
     var yandex = minutes * 0.89;
     var disp = sub + yandex;
     var saving = human - disp;
-    var two = human * 24 - (sub * 0.93 + yandex) * 24;
-    var conc = calls * dur / (hours * 60);
+    var two = human * 24 - (sub - 15990 * 0.07 + yandex) * 24;
+    var more = 'Столько звонков одновременно - не меньше ' + lines + (lines % 10 === 1 && lines % 100 !== 11 ? ' линии' : ' линий') + ': подписка ' + fmt(sub) + ' в месяц';
     var humanMin = minutes > 0 ? human / minutes : 0;
     var top = Math.max(human, disp, 1);
     $('perPerson').textContent = fmt(perPerson);
@@ -947,15 +968,15 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
     $('mDisp').textContent = fmt(disp);
     $('mPeople').textContent = people;
     $('mHuman').textContent = fmt(human);
-    $('mLoad').textContent = conc > 1 ? 'Столько звонков одновременно - другой тариф, цена по запросу' : '';
+    $('mLoad').textContent = conc > 1 ? more : '';
     $('mLoad').style.display = conc > 1 ? '' : 'none';
     if (document.activeElement !== $('mStaff')) $('mStaff').value = $('staff').value;
     if (document.activeElement !== $('mSeats')) $('mSeats').value = $('seats').value;
     $('barHuman').style.width = (human / top * 100) + '%';
     $('barDisp').style.width = (disp / top * 100) + '%';
     $('load').textContent = conc > 1
-      ? 'Столько звонков одновременно - другой тариф, цена по запросу'
-      : 'Телефон занят примерно ' + Math.round(conc * 60) + ' мин в час, в вечерний пик больше. Подписка рассчитана на один разговор одновременно, больше - другой тариф.';
+      ? more
+      : 'Телефон занят примерно ' + Math.round(conc * 60) + ' мин в час, в вечерний пик больше. В подписке один разговор одновременно, вторая линия +6 990 ₽ в месяц.';
   }
   ['calls', 'dur', 'hours'].forEach(function (id) { $(id).addEventListener('input', function () { staffTouched = false; calc(); }); });
   $('salary').addEventListener('input', calc);
