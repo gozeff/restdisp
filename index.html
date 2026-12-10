@@ -60,9 +60,8 @@ button,a,input{touch-action:manipulation}
 
 /* низ */
 .pager{flex:none;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.pager .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:14px}
+.pager .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:14px;position:relative}
 .pager span{color:var(--muted);font-size:13px;text-align:center}
-.pager .wrap{position:relative}
 .req{font-size:12px;line-height:1.35;color:var(--muted)}
 .pager .req{display:none;position:absolute;right:32px;top:50%;transform:translateY(-50%);text-align:right}
 #next[disabled]+.req{display:block}
@@ -324,7 +323,7 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
   .track::-webkit-scrollbar{display:none}
   .ms{flex:0 0 100%;min-width:0;display:flex;flex-direction:column;padding:22px 20px 14px;overflow-x:hidden;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always}
   .ms>.req{margin-top:auto;padding-top:14px;font-size:12px;line-height:1.35}
-  .pager .req{display:none!important}
+  #next[disabled]+.req{display:none}
   .ms h2{font-size:29px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
   .ms h2 em{font-style:normal;color:var(--acc)}
   .nb{white-space:nowrap}
