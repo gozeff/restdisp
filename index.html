@@ -161,6 +161,9 @@ dialog label{display:block;font-size:13px;font-weight:600;margin-top:10px}
 dialog input{width:100%;margin-top:4px;padding:9px 11px;font:500 15px var(--sans);border:1px solid var(--tan);border-radius:var(--r-s)}
 dialog .btn{margin-top:14px;width:100%}
 dialog p{font-size:13px;color:var(--muted);margin-top:6px}
+dialog p.tg{font-size:14px;color:var(--ink);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+dialog p.tg a{font-weight:700}
+#dlg:focus{outline:0}
 
 .big{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:var(--mt)}
 .sq{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad);transition:border-color .2s,box-shadow .2s}
@@ -764,10 +767,15 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
 <template id="i-terms"><h2>Условия подписки</h2><ul class="ck"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>От 1 года<small>Минимальный срок</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>На 2 года скидка 7 %<small>14 871 ₽ в месяц, только на подписку</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Несколько ресторанов<small>Второй - тоже 15 990 ₽ в месяц, с&nbsp;третьего скидка 10&nbsp;%</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg><span>Многоканальность<small>Вторая линия на том же номере +6&nbsp;990&nbsp;₽ в&nbsp;месяц, каждая следующая +3&nbsp;990&nbsp;₽</small></span></li></ul></template>
 <template id="i-start"><h2>Запуск за 1 день</h2><p>Подключаем сами, потом неделю обучаем под ваше меню</p><ol class="ck steps"><li><span>Подключаем точку<small>К вашему номеру и кассе, 1 день</small></span></li><li><span>Загружаем меню<small>Блюда, цены, стоп-лист</small></span></li><li><span>Обучаем Диспетчера<small>Под ваше меню, на пробных звонках,&nbsp;неделя</small></span></li><li><span>Дальше всё работает<small>Гости звонят, заказы идут в кассу</small></span></li></ol></template>
 
-<dialog id="dlg">
-  <h3>Связаться с нами</h3>
-  <p>Форма заявки подключается. Скоро здесь можно будет оставить телефон.</p>
-  <button class="btn" type="button" id="dlgClose">Хорошо</button>
+<dialog id="dlg" tabindex="-1">
+  <div class="dh"><h3>Связаться с нами</h3><button type="button" class="x" id="dlgClose" aria-label="Закрыть">×</button></div>
+  <form id="dlgForm">
+    <label>Ресторан и город<input id="dName" type="text" autocomplete="organization"></label>
+    <label>Телефон<input id="dTel" type="tel" inputmode="tel" autocomplete="tel"></label>
+    <button class="btn" type="submit">Отправить в Telegram</button>
+  </form>
+  <p>Откроется Telegram с готовым сообщением, останется&nbsp;его&nbsp;отправить</p>
+  <p class="tg">Или напишите сами: <a href="https://t.me/pv_bhp" target="_blank" rel="noopener">@pv_bhp</a></p>
 </dialog>
 
 <footer class="pager">
@@ -973,7 +981,10 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
   $('howOpen').addEventListener('click', function (e) { e.preventDefault(); $('howDlg').showModal(); });
   $('howClose').addEventListener('click', function () { $('howDlg').close(); });
   $('howDlg').addEventListener('click', function (e) { if (e.target === $('howDlg')) $('howDlg').close(); });
-  function openDlg() { if ($('dlg').showModal) $('dlg').showModal(); else $('dlg').setAttribute('open', ''); }
+  function openDlg() {
+    if ($('dlg').showModal) $('dlg').showModal(); else $('dlg').setAttribute('open', '');
+    (matchMedia('(hover:hover)').matches ? $('dName') : $('dlg')).focus();
+  }
   $('contact').addEventListener('click', openDlg);
   $('mContact').addEventListener('click', openDlg);
   /* поля телефона зеркалят поля калькулятора */
@@ -1230,6 +1241,14 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
   $('cta').addEventListener('click', openDlg);
   $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg')) $('dlg').close(); });
   $('dlgClose').addEventListener('click', function () { $('dlg').close(); });
+  $('dlgForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = ['Здравствуйте! Заявка с restdisp.ru'], n = $('dName').value.trim(), ph = $('dTel').value.trim();
+    if (n) t.push('Ресторан: ' + n);
+    if (ph) t.push('Телефон: ' + ph);
+    window.open('https://t.me/pv_bhp?text=' + encodeURIComponent(t.join('\n')), '_blank');
+    $('dlg').close();
+  });
   calc();
 
   var start = ids.indexOf(location.hash.slice(1));
