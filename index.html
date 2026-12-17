@@ -54,8 +54,8 @@ button,a,input{touch-action:manipulation}
 .tabs button,.switch button{transition:background .22s,color .22s}
 .btn{transition:background .2s,border-color .2s,transform .2s}
 .btn:active{transform:translateY(1px)}
-.c,.fact{transition:border-color .2s,box-shadow .2s}
-@media (hover:hover){.c:hover,.fact:hover{border-color:var(--tan);box-shadow:0 4px 14px rgba(30,20,20,.05)}}
+.c{transition:border-color .2s,box-shadow .2s}
+@media (hover:hover){.c:hover{border-color:var(--tan);box-shadow:0 4px 14px rgba(30,20,20,.05)}}
 @media (prefers-reduced-motion:reduce){.page.on.fwd,.page.on.back,.page.out,.sub-page.on{animation:none}.page.out{display:none}}
 
 /* низ */
@@ -85,15 +85,20 @@ button,a,input{touch-action:manipulation}
 .l.cur{box-shadow:2px 0 0 var(--acc)}
 .mk.glow{animation:glow 1.1s ease-out}
 @keyframes glow{0%{box-shadow:0 0 0 rgba(255,214,40,0)}35%{box-shadow:0 0 16px 3px rgba(255,214,40,.75)}100%{box-shadow:0 0 0 rgba(255,214,40,0)}}
-.home .btn{margin-top:20px}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:20px}
+.acts .ghost{background:var(--card);padding:0 16px}
+.acts svg.pdf{flex:none;width:24px;height:24px;margin-right:8px}
+.ms .acts svg.pdf{width:26px;height:26px;margin:0}
+.pdfl{display:inline-flex;align-items:center;height:42px;font:700 15px/1 var(--sans);color:var(--ink);text-decoration:none}
+.pdfl span{text-decoration:underline;text-decoration-color:var(--tan);text-underline-offset:4px}
+@media (hover:hover){.pdfl:hover span{text-decoration-color:var(--acc)}}
 .call{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad)}
 .call small{display:block;color:var(--muted);font-size:13px;margin-bottom:12px}
 .turn{margin:0 0 8px;max-width:88%;padding:9px 12px;border-radius:var(--r-s);font-size:14px;line-height:1.4}
 .turn b{display:block;font-size:12px;font-weight:600;opacity:.7}
 .guest{background:var(--bg)}
 .disp{background:var(--soft);margin-left:auto}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:24px}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
 .fact b{display:block;font-size:24px;font-weight:700;letter-spacing:-.01em}
 .fact span{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin-top:2px}
 
@@ -139,6 +144,52 @@ button,a,input{touch-action:manipulation}
 @media (min-width:861px) and (max-width:1100px){.tbl th,.tbl td{padding:4px 12px}}
 .na{color:var(--muted)}
 .sub-page{display:none}.sub-page.on{display:block}
+
+/* семь болей */
+#compare{align-items:stretch}#compare .wrap{display:flex;flex-direction:column}#compare .switch{align-self:flex-start}#s0.on{flex:1;max-height:520px;display:flex;flex-direction:column}
+.pains{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:var(--gap);margin-top:var(--gap)}
+.asks{display:flex;flex-direction:column;gap:6px}
+.asks button{appearance:none;-webkit-appearance:none;flex:1;display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:6px 14px;font:600 15px/1.3 var(--sans);color:var(--ink);text-wrap:balance;cursor:pointer;transition:border-color .2s,background .2s}
+.asks i{flex:none;width:14px;font-style:normal;font-size:17px;font-weight:800;color:var(--acc)}
+@media (hover:hover){.asks button:hover{border-color:var(--tan)}}
+.asks button.on{background:var(--soft);border-color:var(--acc)}
+.asks button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ans-box{display:grid}
+.ans{grid-area:1/1;display:flex;flex-direction:column;visibility:hidden}
+.ans.on{visibility:visible;animation:subIn .26s ease}
+.duo{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.blk{display:flex;flex-direction:column;border-radius:var(--r);padding:var(--pad)}
+.blk.now{background:var(--soft);--c:var(--acc);--ln:rgba(221,35,20,.16)}
+.blk.fix{background:var(--green);--c:var(--green-d);--ln:rgba(71,117,47,.2)}
+.blk.calm{background:var(--card);border:1px solid var(--line);--c:var(--muted);--ln:var(--line)}
+.blk h3{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.fig{font-size:52px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--c);margin-top:10px;white-space:nowrap}
+.fig.word{font-size:36px;line-height:1.444;letter-spacing:-.02em}
+.pains sup{font-size:.6em;font-weight:700;opacity:.6;margin-left:1px;vertical-align:super;line-height:0}
+.cap{font-size:18px;line-height:1.3;font-weight:700;margin-top:8px;text-wrap:balance}
+.duo ul{flex:1;display:flex;flex-direction:column;list-style:none;margin:10px 0 0;padding:0}
+.duo ul>li{flex:1;display:flex;align-items:center;padding:10px 0;border-top:1px solid var(--ln);font-size:16px;line-height:1.35}
+.duo ul>li>span{position:relative;padding-left:17px;text-wrap:balance}
+.duo ul>li>span::before{content:"";position:absolute;left:0;top:calc(.675em - 3.5px);width:7px;height:7px;border-radius:50%;background:var(--c)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;height:84px;list-style:none;margin:10px 0 0;padding:0}
+.days li{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;font-weight:700;color:#a8483f}
+.days u{display:block;width:100%;border-radius:5px 5px 0 0;background:#f1b5ae;margin:3px 0 4px;text-decoration:none}
+.days .hot{color:var(--acc)}.days .hot u{background:var(--acc)}
+.pains .nb{white-space:nowrap}
+.fn{font-size:12px;line-height:1.4;color:var(--muted);margin-top:10px}
+.fn span{display:inline-block;max-width:100%;margin-right:14px}
+.fn b{font-weight:700;color:var(--tan);margin-right:3px}
+
+/* механика */
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:var(--mt)}
+.mx .blk{padding:20px 24px}
+.mx ul{list-style:none;margin:6px 0 0;padding:0}
+.mx li{display:grid;grid-template-columns:40px 1fr;align-content:center;padding:18px 0}
+.mx li::before{content:"";grid-row:1/3;align-self:center;width:28px;height:28px;border-radius:50%;background:var(--green-d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 14.5l4 4 8-9'/%3E%3C/svg%3E") center/28px no-repeat}
+.mx .calm li::before{background:var(--tan) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M9 14h10'/%3E%3C/svg%3E") center/28px no-repeat}
+.mx b{font-size:20px;line-height:1.25}
+.mx li span{font-size:15px;line-height:1.35;color:var(--muted);margin-top:2px}
+.mx .fix li span{color:#3d4a36}
 
 /* касса */
 .lane{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad)}
@@ -190,7 +241,6 @@ dialog input::placeholder{color:#cdc8c5;font-weight:400;opacity:1}
 .sq .ask rect{fill:var(--card);stroke:var(--line)}.sq .ask text{text-anchor:start;fill:var(--ink);font-size:14px}
 .sq .yes rect{fill:var(--acc)}.sq .yes text{fill:#fff}
 .tiles{display:grid;grid-auto-rows:1fr;gap:var(--gap);margin-top:var(--mt)}
-.mech .h2b{margin-top:24px}
 .tiles.five{grid-template-columns:repeat(5,1fr)}.tiles.four{grid-template-columns:repeat(4,1fr)}.tiles.three{grid-template-columns:repeat(3,1fr)}
 .t,.sq,.c,.pg>*{min-width:0}
 .t{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:var(--pad)}
@@ -297,8 +347,8 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
   :root{--pad:12px 14px;--gap:12px;--mt:12px;--pt:14px}
   h1{font-size:34px}h2{font-size:26px}
   .home .sub{font-size:16px;margin-top:10px}
-  .home .btn{margin-top:14px}
-  .facts{margin-top:14px}
+  .acts{margin-top:14px}
+  .facts{margin-top:18px;padding-top:14px}
   .fact b{font-size:22px}
   .turn{padding:6px 11px;margin-bottom:5px;font-size:13px;line-height:1.3}
   .inputs{gap:9px 12px}
@@ -306,10 +356,15 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
   .tbl th,.tbl td{padding:3.3px 12px}
   .t b,.sq b{font-size:15px}.t span,.sq span{font-size:13px;margin-top:3px}
   .sq svg{width:auto;height:170px;margin:0 auto}
-  .mech .h2b{margin-top:14px}
+  .fig{font-size:36px}.fig.word{font-size:26px;line-height:1.385}.cap{font-size:15px;margin-top:6px}
+  .duo ul,.days{margin-top:8px}.duo ul>li{padding:5px 0;font-size:13px}.asks button{padding:4px 12px;font-size:13px}
+  .mx b{font-size:18px}.mx li span{font-size:14px}.mx li{padding:13px 0}.mx .blk{padding:16px 20px}
   .plan .price{font-size:28px}
 }
 @media (max-width:1040px){.tabs button{font-size:13px}}
+@media (min-width:861px) and (max-width:1100px){
+  .fig{font-size:34px}.fig.word{font-size:24px;line-height:1.417}.cap{font-size:14px}.duo ul>li{font-size:13px}.asks button{font-size:13px;padding:4px 12px}
+}
 #mob{display:none}
 @media (max-width:860px){
   :root{--pad:14px;--gap:12px}
@@ -337,6 +392,8 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
   .dopen>p,.dopen>.act{display:none}
   .ms .btn{margin-top:20px;height:48px;font-size:16px;padding:0 24px;align-self:flex-start}
   .ms .btn.wide{align-self:stretch}
+  .ms .acts{gap:8px;margin-top:20px}.ms .acts .btn{margin-top:0}
+  .ms .acts .ghost{padding:0 14px}
   .num{display:block;font-size:50px;font-weight:800;color:var(--acc);letter-spacing:-.03em;line-height:1.05;margin-top:6px;white-space:nowrap}
   .num.ink{color:var(--ink)}
   .ms .lab{font-size:15px;font-weight:600;color:var(--muted)}
@@ -409,7 +466,7 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
   .ms h2{font-size:25px}.ms p{font-size:15px;margin-top:8px}.ms p.tiny{margin-top:10px;font-size:13px}
   .btn.act{min-height:38px;padding:6px 12px;margin-top:8px;font-size:14px}.ms .act+p.tiny{margin-top:4px}
   .num{font-size:42px}
-  .ms .btn{margin-top:14px;height:44px}
+  .ms .btn{margin-top:14px;height:44px}.ms .acts{margin-top:14px}
   .ms .call{margin-top:12px}.ms .turn{font-size:13.5px;padding:7px 10px;margin-bottom:6px}.call small{margin-bottom:8px}
   .ck{margin-top:10px}.ck li{font-size:16px;padding:9px 0;gap:12px}.ck svg{width:24px;height:24px}.ck small{font-size:13px}
   .mf{margin-top:12px}.mf input{padding:8px 10px;font-size:18px}
@@ -473,7 +530,10 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
     <div>
       <h1>Диспетчер для доставки суши</h1>
       <p class="sub"><span>Поднимает трубку и <mark class="mk">принимает заказ голосом</mark>.</span><span>Это <mark class="mk">не нейросеть</mark>: говорит только по вашему меню, блюда из стоп-листа не предлагает, ничего не выдумывает.</span><span><mark class="mk">Заказ сразу в кассе</mark>.</span></p>
-      <button class="btn" type="button" data-go="calc">Посчитать экономию</button>
+      <div class="acts">
+        <button class="btn" type="button" data-go="calc">Посчитать экономию</button>
+        <a class="pdfl" href="dispatcher.pdf" download aria-label="Презентация, PDF"><svg class="pdf" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h7.5L19.5 7.5V20a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V4A1.5 1.5 0 0 1 7 2.5zM14.5 2.5v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="1.5" y="11" width="17" height="8" rx="2" fill="#dd2314"/><text x="10" y="17.3" text-anchor="middle" font-size="6.2" font-weight="800" fill="#fff">PDF</text></svg><span>Презентация</span></a>
+      </div>
     </div>
     <div class="call">
       <small>Пример разговора</small>
@@ -530,21 +590,87 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
   </div>
 </div></section>
 
-<section class="page mech" id="logic"><div class="wrap">
+<section class="page" id="logic"><div class="wrap">
   <h2>Говорит только то, что вы разрешили</h2>
   <p class="lead">Диспетчер - не нейросеть. Бот на нейросети придумывает ответы сам, а Диспетчер собирает их строго из данных вашего заведения. Это называется детерминированная логика.</p>
-  <div class="tiles three"><div class="t"><b>Не выдумывает</b><span>Только ваше меню и цены</span></div><div class="t"><b>Не понял - переспросит</b><span>Догадку кладёт в заказ только после «да»</span></div><div class="t"><b>Не отдаёт данные</b><span>Меню и заказы не идут в ChatGPT и другие ИИ</span></div></div>
-  <h2 class="h2b">Где оператор пока лучше</h2>
-  <div class="tiles three"><div class="t"><b>Пауза 2-3 секунды</b><span>Перед ответом, скорость как у нейросети</span></div><div class="t"><b>Шум и акцент</b><span>Слышит хуже, иногда переспрашивает</span></div><div class="t"><b>Только телефон</b><span>Чата нет, сайт и приложение уже у вас</span></div></div>
+  <div class="mx">
+    <div class="blk fix"><h3>Диспетчер</h3><ul><li><b>Не выдумывает</b><span>Только ваше меню и цены</span></li><li><b>Не понял - переспросит</b><span>Догадку кладёт в заказ только после «да»</span></li><li><b>Не отдаёт данные</b><span>Меню и заказы не идут в ChatGPT и другие ИИ</span></li></ul></div>
+    <div class="blk calm"><h3>Где оператор пока лучше</h3><ul><li><b>Пауза 2-3 секунды</b><span>Перед ответом, скорость как у нейросети</span></li><li><b>Шум и акцент</b><span>Слышит хуже, иногда переспрашивает</span></li><li><b>Только телефон</b><span>Чата нет, сайт и приложение уже у вас</span></li></ul></div>
+  </div>
 </div></section>
 
 <section class="page" id="compare"><div class="wrap">
   <h2>Диспетчер, оператор и голосовой бот</h2>
   <div class="switch" id="sw">
-    <button class="on" data-s="s1">Сравнение</button>
+    <button class="on" data-s="s0">Семь болей</button>
+    <button data-s="s1">Таблица</button>
     <button data-s="s2">Кого мы нашли на рынке</button>
   </div>
-  <div class="sub-page on" id="s1">
+  <div class="sub-page on" id="s0">
+    <div class="pains">
+      <div class="asks" id="asks">
+        <button type="button" class="on"><i>1</i>Оператора ищут больше месяца</button>
+        <button type="button"><i>2</i>Каждого новичка учат заново</button>
+        <button type="button"><i>3</i>Ответ гостю зависит от&nbsp;настроения оператора</button>
+        <button type="button"><i>4</i>Обученный оператор может уйти через две недели</button>
+        <button type="button"><i>5</i>Оператор заболел&nbsp;- трубку поднять некому</button>
+        <button type="button"><i>6</i>В&nbsp;пятницу вечером гости не&nbsp;могут дозвониться</button>
+        <button type="button"><i>7</i>Заказов мало, а&nbsp;зарплату платить надо</button>
+      </div>
+      <div class="ans-box">
+        <div class="ans on">
+          <div class="duo">
+            <div class="blk now"><h3>Сейчас</h3><p class="fig">38 дней<sup>1</sup></p><p class="cap">в&nbsp;среднем закрывают вакансию линейного сотрудника</p><ul><li><span>42&nbsp;000&nbsp;- 60&nbsp;000&nbsp;₽ на&nbsp;руки предлагают операторам доставок пиццы и&nbsp;суши в&nbsp;регионах<sup>2</sup></span></li><li><span>График 2/2, смены по&nbsp;<span class="nb">12-13 часов</span><sup>2</sup>. Одного человека мало: нужны как минимум двое</span></li></ul></div>
+            <div class="blk fix"><h3>С&nbsp;Диспетчером</h3><p class="fig">1 день</p><p class="cap">и&nbsp;Диспетчер принимает звонки: подключаем сами к&nbsp;вашему номеру и&nbsp;кассе</p><ul><li><span>Без&nbsp;платы за&nbsp;подключение: только подписка и&nbsp;минуты разговора</span></li><li><span>Один на&nbsp;все смены. Искать, собеседовать и&nbsp;подменять некого</span></li></ul></div>
+          </div>
+          <p class="fn"><span><b>1</b>Specter Consulting Group, по&nbsp;публикации «Газеты.Ru» от&nbsp;07.12.2026</span><span><b>2</b>Пять вакансий операторов доставки пиццы и&nbsp;суши, hh.ru, 30.11-16.12.2026</span></p>
+        </div>
+        <div class="ans">
+          <div class="duo">
+            <div class="blk now"><h3>Сейчас</h3><p class="fig">2-6 месяцев<sup>1</sup></p><p class="cap">уходит на&nbsp;обучение и&nbsp;адаптацию специалиста в&nbsp;крупных контакт-центрах</p><ul><li><span>В&nbsp;доставке суши&nbsp;- от&nbsp;3 дней вводного обучения<sup>2</sup>. Дальше человек учится на&nbsp;живых гостях</span></li><li><span>Человек ушёл&nbsp;- следующего учат с&nbsp;нуля. Испытательный срок&nbsp;- до&nbsp;3 месяцев<sup>3</sup></span></li></ul></div>
+            <div class="blk fix"><h3>С&nbsp;Диспетчером</h3><p class="fig">1 неделя</p><p class="cap">обучаем Диспетчера сами, под&nbsp;ваше меню и&nbsp;один раз</p><ul><li><span>Меню, цены и&nbsp;стоп-лист загружаем сами. Стоп-лист обновляется сразу или раз в&nbsp;15 минут</span></li><li><span>Ничего не&nbsp;забывает. Настройка остаётся у&nbsp;ресторана и&nbsp;не&nbsp;уходит вместе с&nbsp;человеком</span></li></ul></div>
+          </div>
+          <p class="fn"><span><b>1</b>CNews, 15.07.2026</span><span><b>2</b>Вакансия оператора доставки суши, hh.ru, 30.11.2026</span><span><b>3</b>Трудовой кодекс РФ, ст.&nbsp;70</span></p>
+        </div>
+        <div class="ans">
+          <div class="duo">
+            <div class="blk now"><h3>Сейчас</h3><p class="fig">12-13 часов<sup>1</sup></p><p class="cap">длится смена оператора в&nbsp;доставке</p><ul><li><span>Мотивируют деньгами: <span class="nb">230-250&nbsp;₽</span> в&nbsp;час и&nbsp;<span class="nb">1,5-2&nbsp;%</span> от&nbsp;выручки доставки<sup>2</sup></span></li><li><span>Чтобы знать, как говорят с&nbsp;гостями, разговоры надо слушать. Это отдельная работа</span></li></ul></div>
+            <div class="blk fix"><h3>С&nbsp;Диспетчером</h3><p class="fig word">Всегда одинаково</p><p class="cap">утром и&nbsp;вечером: одна фраза гостя&nbsp;- один проверенный ответ</p><ul><li><span>Говорит только по&nbsp;вашему меню. Это не&nbsp;нейросеть: блюда и&nbsp;цены не&nbsp;выдумывает</span></li><li><span>Каждый разговор записан и&nbsp;расшифрован в&nbsp;веб-панели. Гость спорит&nbsp;- откройте звонок</span></li></ul></div>
+          </div>
+          <p class="fn"><span><b>1</b>Вакансии операторов доставки пиццы и&nbsp;суши, hh.ru, 30.11-16.12.2026</span><span><b>2</b>Две вакансии операторов доставки в&nbsp;ресторанах, hh.ru, 02.12 и&nbsp;15.12.2026</span></p>
+        </div>
+        <div class="ans">
+          <div class="duo">
+            <div class="blk now"><h3>Сейчас</h3><p class="fig">30-45&nbsp;%<sup>1</sup></p><p class="cap">операторов уходит за&nbsp;год: такую текучку называют для&nbsp;колл-центров</p><ul><li><span>Достаточно заявления за&nbsp;две недели<sup>2</sup>. Запрет работать у&nbsp;конкурента в&nbsp;договоре не&nbsp;действует<sup>3</sup></span></li><li><span>Замена одного линейного сотрудника стоит 250 тысяч ₽: поиск и&nbsp;адаптация<sup>4</sup></span></li></ul></div>
+            <div class="blk fix"><h3>С&nbsp;Диспетчером</h3><p class="fig word">Не&nbsp;уйдёт</p><p class="cap">к&nbsp;конкурентам: настройка под&nbsp;ваше меню остаётся в&nbsp;вашем ресторане</p><ul><li><span>Подписка от&nbsp;1 года, платы за&nbsp;подключение нет</span></li><li><span>На&nbsp;2 года&nbsp;- скидка 20&nbsp;%: 12&nbsp;792&nbsp;₽ в&nbsp;месяц вместо 15&nbsp;990&nbsp;₽</span></li></ul></div>
+          </div>
+          <p class="fn"><span><b>1</b>Т-Ж, 27.05.2026</span><span><b>2</b>Трудовой кодекс РФ, ст.&nbsp;80</span><span><b>3</b>ТК РФ, ст.&nbsp;9; письмо Минтруда от&nbsp;19.10.2017 №&nbsp;14-2/В-942</span><span><b>4</b>Specter Consulting Group, «Газета.Ru», 07.12.2026</span></p>
+        </div>
+        <div class="ans">
+          <div class="duo">
+            <div class="blk now"><h3>Сейчас</h3><p class="fig">3 дня<sup>1</sup></p><p class="cap">больничного платит работодатель, дальше&nbsp;- Социальный фонд</p><ul><li><span>На&nbsp;смену нужна замена. Уволить человека на&nbsp;больничном нельзя<sup>2</sup></span></li><li><span>Отпуск 28 дней в&nbsp;году, оплачиваемый<sup>3</sup>. На&nbsp;это время тоже нужен второй человек</span></li></ul></div>
+            <div class="blk fix"><h3>С&nbsp;Диспетчером</h3><p class="fig word">Не&nbsp;болеет</p><p class="cap">и&nbsp;отпусков нет: отвечает в&nbsp;любые часы приёма</p><ul><li><span>Без&nbsp;замен и&nbsp;без&nbsp;доплат за&nbsp;вечер и&nbsp;выходные. Подписка одна и&nbsp;та же каждый месяц</span></li><li><span>Касса не&nbsp;отвечает&nbsp;- заказ не&nbsp;теряется: он виден в&nbsp;веб-панели</span></li></ul></div>
+          </div>
+          <p class="fn"><span><b>1</b>Федеральный закон №&nbsp;255-ФЗ, ст.&nbsp;3</span><span><b>2</b>Трудовой кодекс РФ, ст.&nbsp;81</span><span><b>3</b>Трудовой кодекс РФ, ст.&nbsp;114 и&nbsp;115</span></p>
+        </div>
+        <div class="ans">
+          <div class="duo">
+            <div class="blk now"><h3>Сейчас</h3><ol class="days"><li>11&nbsp;%<u style="height:25px"></u>Пн</li><li>11&nbsp;%<u style="height:25px"></u>Вт</li><li>11&nbsp;%<u style="height:25px"></u>Ср</li><li>12&nbsp;%<u style="height:28px"></u>Чт</li><li class="hot">18&nbsp;%<u style="height:41px"></u>Пт</li><li class="hot">20&nbsp;%<u style="height:46px"></u>Сб</li><li class="hot">16&nbsp;%<u style="height:37px"></u>Вс</li></ol><p class="cap">Больше половины заказов недели&nbsp;- за&nbsp;три дня. Пик дня&nbsp;- с&nbsp;18 до&nbsp;19 часов<sup>1</sup></p><ul><li><span>Один оператор&nbsp;- один разговор. В&nbsp;пик остальные гости ждут или вешают трубку</span></li><li><span>На&nbsp;одно место нужно 3 человека, на&nbsp;два&nbsp;- уже 6<sup>2</sup></span></li></ul></div>
+            <div class="blk fix"><h3>С&nbsp;Диспетчером</h3><p class="fig">+6&nbsp;990&nbsp;₽</p><p class="cap">в&nbsp;месяц&nbsp;- вторая линия <span class="nb">на&nbsp;том же&nbsp;номере</span>, вместо ещё трёх человек</p><ul><li><span>Одна линия закрывает целое место: все 14 часов приёма, без&nbsp;выходных</span></li><li><span>Четыре линии&nbsp;- 30&nbsp;960&nbsp;₽ в&nbsp;месяц. Операторов на&nbsp;это нужно 11<sup>2</sup></span></li></ul></div>
+          </div>
+          <p class="fn"><span><b>1</b>«Чиббис», 990&nbsp;000 заказов в&nbsp;200 городах, Retail.ru, 19.06.2025. Пн-Ср: по&nbsp;11,2-11,5&nbsp;%</span><span><b>2</b>ТК РФ, ст.&nbsp;91; расчёт restdisp.ru при&nbsp;приёме 14 часов в&nbsp;день</span></p>
+        </div>
+        <div class="ans">
+          <div class="duo">
+            <div class="blk now"><h3>Сейчас</h3><p class="fig">28&nbsp;935&nbsp;₽<sup>1</sup></p><p class="cap">в&nbsp;месяц&nbsp;- МРОТ с&nbsp;1 января 2027 года. Меньше при&nbsp;полной норме часов платить нельзя</p><ul><li><span>Простой по&nbsp;вине работодателя&nbsp;- не&nbsp;меньше 2/3 средней зарплаты<sup>2</sup></span></li><li><span>Снизить оплату&nbsp;- только с&nbsp;согласия. Без&nbsp;согласия&nbsp;- лишь при&nbsp;смене условий труда и&nbsp;с&nbsp;предупреждением за&nbsp;2 месяца<sup>3</sup></span></li></ul></div>
+            <div class="blk fix"><h3>С&nbsp;Диспетчером</h3><p class="fig">0,89&nbsp;₽</p><p class="cap">за&nbsp;минуту разговора. Мало звонков&nbsp;- мало минут</p><ul><li><span>Подписка одна: 15&nbsp;990&nbsp;₽ в&nbsp;месяц вместо нескольких зарплат</span></li><li><span>Взносов с&nbsp;зарплаты нет: подписка&nbsp;- услуга, а&nbsp;не&nbsp;фонд оплаты труда</span></li></ul></div>
+          </div>
+          <p class="fn"><span><b>1</b>Трудовой кодекс РФ, ст.&nbsp;133; закон №&nbsp;82-ФЗ, ст.&nbsp;1</span><span><b>2</b>Трудовой кодекс РФ, ст.&nbsp;157</span><span><b>3</b>Трудовой кодекс РФ, ст.&nbsp;72 и&nbsp;74</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sub-page" id="s1">
     <table class="tbl">
       <thead><tr><th>&nbsp;</th><th>Диспетчер</th><th>Оператор</th><th>Голосовой бот на нейросети</th></tr></thead>
       <tbody>
@@ -632,7 +758,10 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
       <p class="turn guest"><b>Гость</b>Мне бы одну филадельфию и, наверное, пять... нет, шесть штук... секунду... Саня, ты будешь есть? Да - шесть запечённых с угрём.</p>
       <p class="turn disp"><b>Диспетчер</b>Филадельфия есть: с угрём - 750 ₽, классик - 890 ₽, с клубникой - 1200 ₽, DUO - 3250 ₽, сет - 3550 ₽. Какую?</p>
     </div>
-    <button class="btn" type="button" data-m-go="calc">Сколько сэкономлю</button>
+    <div class="acts">
+      <button class="btn" type="button" data-m-go="calc">Сколько сэкономлю</button>
+      <a class="btn ghost" href="dispatcher.pdf" download aria-label="Презентация, PDF"><svg class="pdf" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2.5h7.5L19.5 7.5V20a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V4A1.5 1.5 0 0 1 7 2.5zM14.5 2.5v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="1.5" y="11" width="17" height="8" rx="2" fill="#dd2314"/><text x="10" y="17.3" text-anchor="middle" font-size="6.2" font-weight="800" fill="#fff">PDF</text></svg></a>
+    </div>
   </div></div>
   <div class="ms" data-m="calc"><div class="in">
     <span class="lab">Экономия в месяц</span>
@@ -907,7 +1036,15 @@ dialog.sheet[open]{display:flex;flex-direction:column;animation:subIn .22s ease}
   [].forEach.call(document.querySelectorAll('#sw button'), function (b) {
     b.addEventListener('click', function () {
       [].forEach.call(document.querySelectorAll('#sw button'), function (x) { x.classList.toggle('on', x === b); });
-      ['s1', 's2'].forEach(function (id) { $(id).classList.toggle('on', id === b.getAttribute('data-s')); });
+      ['s0', 's1', 's2'].forEach(function (id) { $(id).classList.toggle('on', id === b.getAttribute('data-s')); });
+    });
+  });
+  /* семь болей: что сейчас и что с Диспетчером */
+  var asks = [].slice.call(document.querySelectorAll('#asks button')), ans = [].slice.call(document.querySelectorAll('#s0 .ans'));
+  asks.forEach(function (b, n) {
+    b.addEventListener('click', function () {
+      asks.forEach(function (x) { x.classList.toggle('on', x === b); });
+      ans.forEach(function (a, k) { a.classList.toggle('on', k === n); });
     });
   });
 
